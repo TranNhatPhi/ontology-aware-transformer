@@ -40,7 +40,7 @@ def read_parts(data, clean, directory):
     return info,splits["train"],parts
 
 
-def cache(rows, sources, device):
+def cache(rows, sources, device, *, reference_swap=False):
     features, labels, groups = [],[],[]
     def append(ax,q,y):
         features.append(encode(ax,q,order="set"))
@@ -55,7 +55,9 @@ def cache(rows, sources, device):
             old, new = [orig], [orig]
             for k in ("cf","control"):
                 y = v[k]["label"]
-                old.append(append(apply_edit(ax,v["old"][k]),q,y))
+                baseline = (swap(ax,v["reference"][k]["positions"]) if reference_swap
+                            else apply_edit(ax,v["old"][k]))
+                old.append(append(baseline,q,y))
                 new.append(append(swap(ax,v[k]["positions"]),q,y))
             variants.append((old,new))
         groups.append(variants)

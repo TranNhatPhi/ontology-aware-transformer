@@ -63,3 +63,58 @@ Mỗi ô mô hình ghi **số lượt đổi dự đoán / số lượt đúng c
 - **Dự đoán một nhãn.** Trên deep-dev, shared luôn đoán unknown cho seed 42 và 44, contradicted cho seed 43. Bound dự đoán lần lượt 3, 2 và 2 nhãn khác nhau. Truyền thông tin giúp tăng 12,13 điểm macro-F1 so với shared nhưng vẫn thấp hơn set-id 5,15 điểm. Khi thay một quy tắc bằng hai bước tương đương trên chữ ký cũ, bound còn đổi dự đoán sai mục tiêu ổn định ở 8/72 lượt.
 
 Xem [so sánh theo seed](../runs/evidence_phase51/comparison.json), [thống kê đầy đủ](../runs/evidence_phase51/summary.json), [từng quyết định](../runs/evidence_phase51/decisions.jsonl) và [định nghĩa phép thử](EVIDENCE_DEPENDENCY.md).
+
+## 5. Kiểm tra bổ sung với tối đa 20 epoch
+
+Sau khi thấy shared chỉ dự đoán một nhãn ở hai epoch, chạy lại cả bốn cấu hình từ đầu với cùng ba seed, tối đa 180 bước mỗi lần. Vẫn chọn checkpoint theo dev. Đây là phân tích thăm dò trên cùng tập chẩn đoán, không dùng để thay thế so sánh chính. Sáu phép thử dùng cùng danh sách chỉnh sửa như phần 4.
+
+| Cấu hình | Epoch được chọn theo seed 42, 43, 44 | F1 dev | F1 deep | Đổi tên gây đổi nhãn, mọi tập | Đúng cả hai khi cần đổi kết luận | Đúng bộ ba |
+|---|---|---:|---:|---:|---:|---:|
+| canonical-id | 9, 4, 2 | 42,85% | 34,43% | 974/2.880 | 0/300 | 0/138 |
+| set-id | 9, 17, 2 | 42,53% | 35,75% | 1.025/2.880 | 0/300 | 0/138 |
+| set-shared | 12, 17, 7 | 22,07% | 21,81% | 0/2.880 | 4/300 | 1/138 |
+| set-bound | 1, 6, 8 | 31,02% | 29,33% | 0/2.880 | 1/300 | 1/138 |
+
+Với bound, lượt đúng cả hai đến từ bỏ quy tắc thiết yếu. Với shared, hai lượt đến từ bỏ quy tắc và hai từ đổi toán tử, đồng thời mô hình đổi dự đoán ở 11/180 lượt bỏ đối chứng. Tất cả cấu hình vẫn đạt 0/36 cặp tối thiểu. Các con số rất nhỏ và phụ thuộc lẫn nhau. Chưa đủ căn cứ để khẳng định mô hình phân biệt được bằng chứng thiết yếu. Xem [bảng tổng hợp 20 epoch](../runs/evidence_phase51_long/comparison.json) và [kết quả sáu phép thử](../runs/evidence_phase51_long/summary.json).
+
+## 6. Hướng nghiên cứu tiếp theo
+
+Giữ hai tiêu chí tách biệt. Mô hình cần ổn định trước đổi tên và phải thay đổi **đúng hướng** khi bằng chứng thay đổi. Chỉ tiêu đầu đã đạt trên smoke. Chỉ tiêu thứ hai vẫn là vấn đề chính.
+
+Ở giai đoạn 5.2, nên kiểm tra giả thuyết huấn luyện phản thực kết hợp giám sát bằng chứng giúp phân biệt tiên đề cần thiết với đối chứng. Trước khi triển khai, khảo sát các công trình về hai mục tiêu này. Dùng thiết kế 2 × 2 trên cùng nền bound, lần lượt bật hoặc tắt từng mục tiêu. Chỉ tạo biến thể học từ train và xác minh bằng HermiT. Không coi mọi tiên đề trong một lời giải là thiết yếu khi còn lời giải khác. Khi đánh giá, báo cáo cả cặp đúng, bộ ba đúng, độ ổn định đổi tên và macro-F1. Cần tập kiểm tra độc lập do người dùng chọn trước khi kết luận về tổng quát hóa. Chưa áp dụng RL trong giai đoạn 5.1.
+
+## 7. Chạy lại trong PowerShell
+
+Tại thư mục dự án, có thể đối chiếu các kết quả đã lưu mà không huấn luyện.
+
+~~~powershell
+$python = ".\.venv\Scripts\python.exe"
+& $python -m pytest -q
+& $python -m paoat predict examples/tom.json runs/phase51/V3-tiny-42-set-class-bound/best.pt
+& $python -m experiments.compare_symbols runs/evidence_phase5 runs/evidence_controls runs/evidence_phase51 --out runs/evidence_phase51/comparison.json
+& $python -m experiments.compare_symbols runs/evidence_phase51_long --out runs/evidence_phase51_long/comparison.json
+~~~
+
+Để huấn luyện lại cả bốn cấu hình trong thư mục mới, đặt `$epochs` bằng 2 cho so sánh chính hoặc 20 cho kiểm tra bổ sung. Các lệnh sau dùng lại tệp dữ liệu gốc. Phần kiểm tra thứ tự áp dụng cho hai biến thể mới.
+
+~~~powershell
+$python = ".\.venv\Scripts\python.exe"
+$epochs = 2
+$out = "runs/recheck-51-$epochs"
+if (Test-Path $out) { throw "Choose a new output directory" }
+foreach ($spec in "canonical-id", "set-id", "set-shared", "set-bound") {
+    $order, $mode = $spec -split "-"
+    foreach ($seed in 42,43,44) {
+        & $python -m paoat train --versions V3 --preset tiny --order $order --symbols $mode --readout class --epochs $epochs --batch-size 16 --seed $seed --out $out
+        if ($LASTEXITCODE -ne 0) { throw "Training failed" }
+    }
+}
+$models = Get-ChildItem $out -Directory | ForEach-Object { "$out/$($_.Name)/best.pt" }
+& $python -m experiments.evidence_dependency @models --out "$out/evidence"
+if ($LASTEXITCODE -ne 0) { throw "Evaluation failed" }
+& $python -m experiments.compare_symbols "$out/evidence" --out "$out/evidence/comparison.json"
+$newModels = $models | Where-Object { $_ -match 'class-(bound|shared)/' }
+& $python -m experiments.axiom_order @newModels --shuffles 5 --out "$out/evidence/order.json"
+~~~
+
+[Kiểm thử](../tests/test_symbols.py) bao gồm đổi tên đồng thời ở ba loại ký hiệu, đổi thứ tự, padding, ký hiệu chỉ xuất hiện một lần, gradient, khởi tạo theo seed và nạp lại checkpoint. Một kiểm thử cô lập cơ chế ghép ký hiệu bằng V0, bỏ toàn bộ kênh bias cấu trúc. Khi đổi tên ở riêng một vị trí làm đứt liên kết với truy vấn, bound có thể cho logits khác ngay cả khi shared không phân biệt hai đầu vào. Đây là kiểm tra khả năng biểu diễn, không khẳng định mô hình dự đoán đúng nhãn logic.

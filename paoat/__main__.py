@@ -34,8 +34,9 @@ def main():
                        help="shared/bound require --order set and exclude C1")
     train.add_argument("--order", choices=ORDERS,
                        help="Default canonical for id, set for shared/bound")
-    train.add_argument("--readout", choices=["cls", "class"], default="cls",
-                       help="Classify from CLS or the query class token")
+    from .model import READOUTS
+    train.add_argument("--readout", choices=READOUTS, default="cls",
+                       help="Select the query representation used by the classifier")
     args = vars(parser.parse_args())
     command = args.pop("command")
     if command == "predict":

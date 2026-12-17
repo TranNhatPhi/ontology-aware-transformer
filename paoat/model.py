@@ -6,6 +6,7 @@ from torch.nn import functional as F
 from .features import ORDERS, ROOT_IDS, SIZES, TOKENS, VOCAB
 
 CHANNELS = {"V0": 0, "V1": 1, "V2": 3, "V3": 4, "C1": 4}
+READOUTS = ("cls", "class", "individual", "dual", "interaction", "cross")
 PRESETS = {"tiny": dict(width=64, heads=4, layers=2),
            "full": dict(width=256, heads=4, layers=6)}
 
@@ -28,6 +29,32 @@ def axiom_layout(ids):
     real = (starts > 0) & (ids != 0)
     same = (starts[:, :, None] == starts[:, None, :]) & real[:, :, None] & real[:, None, :]
     return position.masked_fill(ids == 0, 0), same
+
+
+def query_pool(x, ids, mode, layout=None):
+    """Pool contextual states without adding parameters to the classifier."""
+    if mode in ("cls", "class", "individual"):
+        return x[:, {"cls": 0, "class": 2, "individual": 3}[mode]]
+    pair = x[:, 2:4]
+    dual = pair.mean(1)
+    if mode == "dual":
+        return dual
+    q = F.layer_norm(pair, (x.shape[-1],))
+    if mode == "interaction":
+        return dual + q[:, 0] * q[:, 1]
+    if mode != "cross":
+        raise ValueError(f"Unsupported readout: {mode}")
+    # One key/value per axiom. Local position 4 marks its root. Keep a
+    # zero-valued fallback for an empty ontology to avoid softmax(-inf).
+    position, same = layout if layout is not None else axiom_layout(ids)
+    root = position.eq(4)
+    weights = same.to(x.dtype) / same.sum(-1, keepdim=True).clamp_min(1)
+    memory = F.layer_norm(torch.bmm(weights, x), (x.shape[-1],))
+    mask = root.clone()
+    mask[:, 0] = ~root.any(dim=1)
+    scores = torch.bmm(q, memory.transpose(1, 2)) * (x.shape[-1] ** -0.5)
+    attn = scores.masked_fill(~mask[:, None], -torch.inf).softmax(-1)
+    return dual + torch.bmm(attn, memory).mean(1)
 
 
 class Block(nn.Module):
@@ -64,7 +91,10 @@ class OAT(nn.Module):
         if symbols != "id" and (order != "set" or version == "C1"):
             raise ValueError("Shared symbols require order=set and exclude name-hashed C1")
         self.symbols = symbols
-        self.readout_index = {"cls": 0, "class": 2}[readout]
+        if readout not in READOUTS:
+            raise ValueError(f"Unsupported readout: {readout}")
+        self.readout_mode = readout
+        self.readout_index = {"cls": 0, "class": 2, "individual": 3}.get(readout)
         if order == "set":
             # Shared by every variant, including V0 and C1. Keep the group
             # identity while allowing communication across axioms.
@@ -121,4 +151,5 @@ class OAT(nn.Module):
                 # Pass positional context first, then contextualized representations.
                 x = x + self.binding[layer] * torch.bmm(peers, F.layer_norm(x, (x.size(-1),)))
             x = block(x, bias)
-        return self.readout(x[:, self.readout_index])
+        layout = (position, same) if self.order == "set" else None
+        return self.readout(query_pool(x, ids, self.readout_mode, layout))

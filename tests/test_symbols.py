@@ -4,7 +4,7 @@ import torch
 
 from paoat.features import VOCAB
 from paoat.model import OAT, peer_weights
-from paoat.predict import prepare
+from paoat.predict import load_classifier, prepare
 from paoat.train import batch
 
 
@@ -60,3 +60,25 @@ def test_binding_changes_logits_without_pair_biases():
 def test_exclude_name_dependent_preprocessing(version, order):
     with pytest.raises(ValueError, match="order=set"):
         OAT(version, order=order, symbols="bound")
+
+
+@pytest.mark.parametrize("mode", ["id", "shared", "bound"])
+def test_seed_alignment_and_checkpoint(tmp_path, mode):
+    torch.manual_seed(42)
+    reference = OAT("V3", order="set", readout="class")
+    torch.manual_seed(42)
+    model = OAT("V3", order="set", readout="class", symbols=mode).eval()
+    for key, param in reference.named_parameters():
+        if key != "tokens.weight":
+            assert torch.equal(param, model.get_parameter(key))
+    path = tmp_path / "best.pt"
+    saved = dict(version="V3", order="set", readout="class", preset="tiny",
+                 state=model.state_dict())
+    if mode != "id":  # Legacy checkpoints lack this metadata.
+        saved["symbols"] = mode
+    torch.save(saved, path)
+    restored, _ = load_classifier(path)
+    assert restored.symbols == mode
+    ax, query = example("E2", "E3", "i2", "i1", "r1")
+    data = batch([prepare(ax, query, "V3", "set")])
+    torch.testing.assert_close(restored(*data), model(*data))

@@ -1,0 +1,2967 @@
+{
+  "data_sha256": "cce50c185d18394993ed7c1d54d154954e3063a6c712455707d6102d96139477",
+  "checkpoint_sha256": {
+    "runs/V3-tiny-42/best.pt": "26e07dfbf73b72747f197579ea748c956fa10680636c2fe3e8f35bebeeb9f5c3",
+    "runs/invariance/C1-tiny-42-set/best.pt": "3e47583c0045f32889ba2da1b735bd05e0d862d7c5ec7ccb6ffc3ad234777670",
+    "runs/invariance/V0-tiny-42-set/best.pt": "3c513fd0cee655e43f705e252eeccb466bff8452b294647431ead60fe4e3d187",
+    "runs/invariance/V1-tiny-42-set/best.pt": "99754c7e22f84036c328853e4bfd4b4dfa8cd6795ddd679eec97f59899f0dd67",
+    "runs/invariance/V2-tiny-42-set/best.pt": "0d1f4fdf4ddc1138d625c4ec6714e64bbf524b718b672aa3857bd7d80bf7bf14",
+    "runs/invariance/V3-tiny-42/best.pt": "a14f34899c85697265d0ef2055c3a889c6e438691e644b1ed0d9d8f1a3cc9e69",
+    "runs/invariance/V3-tiny-42-canonical/best.pt": "2e1763c36895a8ff1c09e5ec7e5ece4af3dd0ea7ede4725afc91dcee4dbc60b9",
+    "runs/invariance/V3-tiny-42-set/best.pt": "a4e3ff0f71921e202d97fa6a09aa03c9729e41367a8e940f1ae5fa9b49645964",
+    "runs/invariance/V3-tiny-43/best.pt": "5cfe3529478ebf8d5dd11739676e64d4e39ee4200c6c12b876b16428b4bf9b71",
+    "runs/invariance/V3-tiny-43-canonical/best.pt": "6f7396a9b5d07e43afb59a41a4aff766b91a2478df36f96dcc8d16850959fc37",
+    "runs/invariance/V3-tiny-43-set/best.pt": "6eeb168a3f52a588cd24449d1ab7ac65ac35fa3f05d23988b9d1573e8355a553",
+    "runs/invariance/V3-tiny-44/best.pt": "fbdbda39f9224d165bd5ec9023504f2c94a6c03f8ffb00db3c0eabad93500b42",
+    "runs/invariance/V3-tiny-44-canonical/best.pt": "95a8772fdcd28fbba93bcad2c8fe0606386beabc61d481037b2b47c9a499400b",
+    "runs/invariance/V3-tiny-44-set/best.pt": "ec2bff7e7db8f276dd2e2b770266c9271497747f11100698dc740388a8675b84"
+  },
+  "seed": 2026,
+  "shuffles": 5,
+  "device": "cpu",
+  "torch_version": "2.6.0+cu124",
+  "trials": [
+    "reverse",
+    "shuffle-1",
+    "shuffle-2",
+    "shuffle-3",
+    "shuffle-4",
+    "shuffle-5"
+  ],
+  "results": {
+    "runs/V3-tiny-42/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.26400483968542043,
+          "f1": {
+            "entailed": 0.45517241379310347,
+            "contradicted": 0.3368421052631579,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              33,
+              15,
+              0
+            ],
+            [
+              32,
+              16,
+              0
+            ],
+            [
+              32,
+              16,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          15,
+          12,
+          16,
+          5,
+          16,
+          6
+        ],
+        "max_delta": 0.00894346833229065,
+        "any_flip": 37
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.25925925925925924,
+          "f1": {
+            "entailed": 0.4444444444444444,
+            "contradicted": 0.3333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          2,
+          2,
+          0,
+          6,
+          0,
+          1
+        ],
+        "max_delta": 0.00588873028755188,
+        "any_flip": 7
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.28571428571428575,
+          "f1": {
+            "entailed": 0.45714285714285713,
+            "contradicted": 0.4,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              7,
+              5,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          8,
+          12,
+          8,
+          13,
+          12,
+          12
+        ],
+        "max_delta": 0.005130976438522339,
+        "any_flip": 19,
+        "without_axioms": {
+          "macro_f1": 0.26820728291316526,
+          "f1": {
+            "entailed": 0.14285714285714285,
+            "contradicted": 0.25,
+            "unknown": 0.4117647058823529
+          },
+          "confusion": [
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              1,
+              3,
+              8
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 8
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "max_delta": 0.007343083620071411,
+        "any_flip": 2
+      }
+    },
+    "runs/V3-tiny-42/best.pt+sorted": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.26384479717813053,
+          "f1": {
+            "entailed": 0.42962962962962964,
+            "contradicted": 0.3619047619047619,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              29,
+              19,
+              0
+            ],
+            [
+              29,
+              19,
+              0
+            ],
+            [
+              29,
+              19,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.25925925925925924,
+          "f1": {
+            "entailed": 0.4444444444444444,
+            "contradicted": 0.3333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.26487093153759816,
+          "f1": {
+            "entailed": 0.37037037037037035,
+            "contradicted": 0.42424242424242425,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              5,
+              7,
+              0
+            ],
+            [
+              5,
+              7,
+              0
+            ],
+            [
+              5,
+              7,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.26820728291316526,
+          "f1": {
+            "entailed": 0.14285714285714285,
+            "contradicted": 0.25,
+            "unknown": 0.4117647058823529
+          },
+          "confusion": [
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              1,
+              3,
+              8
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 10
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/C1-tiny-42-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.1990221455277538,
+          "f1": {
+            "entailed": 0.4918032786885246,
+            "contradicted": 0.10526315789473684,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2074074074074074,
+          "f1": {
+            "entailed": 0.4888888888888889,
+            "contradicted": 0.13333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.23125996810207336,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.2727272727272727,
+            "unknown": 0.42105263157894735
+          },
+          "confusion": [
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V0-tiny-42-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.1990221455277538,
+          "f1": {
+            "entailed": 0.4918032786885246,
+            "contradicted": 0.10526315789473684,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2074074074074074,
+          "f1": {
+            "entailed": 0.4888888888888889,
+            "contradicted": 0.13333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.21308264786525655,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.2608695652173913,
+            "unknown": 0.3783783783783784
+          },
+          "confusion": [
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V1-tiny-42-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.1990221455277538,
+          "f1": {
+            "entailed": 0.4918032786885246,
+            "contradicted": 0.10526315789473684,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2074074074074074,
+          "f1": {
+            "entailed": 0.4888888888888889,
+            "contradicted": 0.13333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.21308264786525655,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.2608695652173913,
+            "unknown": 0.3783783783783784
+          },
+          "confusion": [
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V2-tiny-42-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.1990221455277538,
+          "f1": {
+            "entailed": 0.4918032786885246,
+            "contradicted": 0.10526315789473684,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2074074074074074,
+          "f1": {
+            "entailed": 0.4888888888888889,
+            "contradicted": 0.13333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.23199023199023197,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.2857142857142857,
+            "unknown": 0.41025641025641024
+          },
+          "confusion": [
+            [
+              0,
+              2,
+              10
+            ],
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-42/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.26400483968542043,
+          "f1": {
+            "entailed": 0.45517241379310347,
+            "contradicted": 0.3368421052631579,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              33,
+              15,
+              0
+            ],
+            [
+              32,
+              16,
+              0
+            ],
+            [
+              32,
+              16,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          15,
+          12,
+          16,
+          5,
+          16,
+          6
+        ],
+        "max_delta": 0.008943647146224976,
+        "any_flip": 37
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.25925925925925924,
+          "f1": {
+            "entailed": 0.4444444444444444,
+            "contradicted": 0.3333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          2,
+          2,
+          0,
+          6,
+          0,
+          1
+        ],
+        "max_delta": 0.005888640880584717,
+        "any_flip": 7
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.28571428571428575,
+          "f1": {
+            "entailed": 0.45714285714285713,
+            "contradicted": 0.4,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              7,
+              5,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          8,
+          12,
+          8,
+          13,
+          12,
+          12
+        ],
+        "max_delta": 0.0051310062408447266,
+        "any_flip": 19,
+        "without_axioms": {
+          "macro_f1": 0.26820728291316526,
+          "f1": {
+            "entailed": 0.14285714285714285,
+            "contradicted": 0.25,
+            "unknown": 0.4117647058823529
+          },
+          "confusion": [
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              1,
+              3,
+              8
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 8
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "max_delta": 0.007342725992202759,
+        "any_flip": 2
+      }
+    },
+    "runs/invariance/V3-tiny-42/best.pt+sorted": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.26384479717813053,
+          "f1": {
+            "entailed": 0.42962962962962964,
+            "contradicted": 0.3619047619047619,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              29,
+              19,
+              0
+            ],
+            [
+              29,
+              19,
+              0
+            ],
+            [
+              29,
+              19,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.25925925925925924,
+          "f1": {
+            "entailed": 0.4444444444444444,
+            "contradicted": 0.3333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ],
+            [
+              8,
+              4,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.26487093153759816,
+          "f1": {
+            "entailed": 0.37037037037037035,
+            "contradicted": 0.42424242424242425,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              5,
+              7,
+              0
+            ],
+            [
+              5,
+              7,
+              0
+            ],
+            [
+              5,
+              7,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.26820728291316526,
+          "f1": {
+            "entailed": 0.14285714285714285,
+            "contradicted": 0.25,
+            "unknown": 0.4117647058823529
+          },
+          "confusion": [
+            [
+              1,
+              4,
+              7
+            ],
+            [
+              1,
+              3,
+              8
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 10
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-42-canonical/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.2638888888888889,
+          "f1": {
+            "entailed": 0.4583333333333333,
+            "contradicted": 0.3333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              33,
+              15,
+              0
+            ],
+            [
+              32,
+              16,
+              0
+            ],
+            [
+              31,
+              17,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2490842490842491,
+          "f1": {
+            "entailed": 0.46153846153846156,
+            "contradicted": 0.2857142857142857,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              9,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.26696329254727474,
+          "f1": {
+            "entailed": 0.41379310344827586,
+            "contradicted": 0.3870967741935484,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              6,
+              6,
+              0
+            ],
+            [
+              5,
+              7,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.31363636363636366,
+          "f1": {
+            "entailed": 0.26666666666666666,
+            "contradicted": 0.25,
+            "unknown": 0.42424242424242425
+          },
+          "confusion": [
+            [
+              2,
+              4,
+              6
+            ],
+            [
+              1,
+              3,
+              8
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 10
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-42-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.1990221455277538,
+          "f1": {
+            "entailed": 0.4918032786885246,
+            "contradicted": 0.10526315789473684,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ],
+            [
+              45,
+              3,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2074074074074074,
+          "f1": {
+            "entailed": 0.4888888888888889,
+            "contradicted": 0.13333333333333333,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ],
+            [
+              11,
+              1,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.23125996810207336,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.2727272727272727,
+            "unknown": 0.42105263157894735
+          },
+          "confusion": [
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              3,
+              9
+            ],
+            [
+              0,
+              4,
+              8
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-43/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.007651865482330322,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.008135855197906494,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.004308760166168213,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.15602836879432624,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.46808510638297873,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 35
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.01051795482635498,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-43/best.pt+sorted": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.15602836879432624,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.46808510638297873,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 35
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-43-canonical/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.15602836879432624,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.46808510638297873,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 35
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-43-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ],
+            [
+              0,
+              48,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.15942028985507248,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.4782608695652174,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 34
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 1.1920928955078125e-07,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-44/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.292572326088058,
+          "f1": {
+            "entailed": 0.0392156862745098,
+            "contradicted": 0.3888888888888889,
+            "unknown": 0.4496124031007752
+          },
+          "confusion": [
+            [
+              1,
+              21,
+              26
+            ],
+            [
+              1,
+              21,
+              26
+            ],
+            [
+              1,
+              18,
+              29
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          20,
+          17,
+          25,
+          16,
+          29,
+          27
+        ],
+        "max_delta": 0.006372362375259399,
+        "any_flip": 55
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.26487093153759816,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.37037037037037035,
+            "unknown": 0.42424242424242425
+          },
+          "confusion": [
+            [
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              5,
+              7
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          6,
+          4,
+          5,
+          6,
+          3,
+          8
+        ],
+        "max_delta": 0.0050615668296813965,
+        "any_flip": 8
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.0,
+            "unknown": 0.5
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0037675201892852783,
+        "any_flip": 1,
+        "without_axioms": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          3,
+          2,
+          1,
+          2,
+          0,
+          0
+        ],
+        "max_delta": 0.007571548223495483,
+        "any_flip": 3
+      }
+    },
+    "runs/invariance/V3-tiny-44/best.pt+sorted": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.2586980920314254,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.35185185185185186,
+            "unknown": 0.42424242424242425
+          },
+          "confusion": [
+            [
+              0,
+              21,
+              27
+            ],
+            [
+              0,
+              19,
+              29
+            ],
+            [
+              0,
+              20,
+              28
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.22246941045606228,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.3225806451612903,
+            "unknown": 0.3448275862068966
+          },
+          "confusion": [
+            [
+              0,
+              7,
+              5
+            ],
+            [
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              7,
+              5
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.0,
+            "unknown": 0.5
+          },
+          "confusion": [
+            [
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              12
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-44-canonical/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.2597287391740785,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.3669724770642202,
+            "unknown": 0.4122137404580153
+          },
+          "confusion": [
+            [
+              0,
+              20,
+              28
+            ],
+            [
+              0,
+              20,
+              28
+            ],
+            [
+              0,
+              21,
+              27
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.27785655205010046,
+          "f1": {
+            "entailed": 0.15384615384615385,
+            "contradicted": 0.3225806451612903,
+            "unknown": 0.35714285714285715
+          },
+          "confusion": [
+            [
+              1,
+              7,
+              4
+            ],
+            [
+              0,
+              5,
+              7
+            ],
+            [
+              0,
+              7,
+              5
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2222222222222222,
+          "f1": {
+            "entailed": 0.13333333333333333,
+            "contradicted": 0.0,
+            "unknown": 0.5333333333333333
+          },
+          "confusion": [
+            [
+              1,
+              0,
+              11
+            ],
+            [
+              2,
+              0,
+              10
+            ],
+            [
+              0,
+              0,
+              12
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.0,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              12,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 0
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.08333333333333333,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 0.0,
+        "any_flip": 0
+      }
+    },
+    "runs/invariance/V3-tiny-44-set/best.pt": {
+      "train": {
+        "n": 144,
+        "original": {
+          "macro_f1": 0.22152560083594566,
+          "f1": {
+            "entailed": 0.4827586206896552,
+            "contradicted": 0.18181818181818182,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              42,
+              6,
+              0
+            ],
+            [
+              42,
+              6,
+              0
+            ],
+            [
+              42,
+              6,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      },
+      "dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.2490842490842491,
+          "f1": {
+            "entailed": 0.46153846153846156,
+            "contradicted": 0.2857142857142857,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              9,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ],
+            [
+              9,
+              3,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      },
+      "deep-dev": {
+        "n": 36,
+        "original": {
+          "macro_f1": 0.16666666666666666,
+          "f1": {
+            "entailed": 0.5,
+            "contradicted": 0.0,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0,
+        "without_axioms": {
+          "macro_f1": 0.20833333333333334,
+          "f1": {
+            "entailed": 0.125,
+            "contradicted": 0.5,
+            "unknown": 0.0
+          },
+          "confusion": [
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              1,
+              11,
+              0
+            ],
+            [
+              2,
+              10,
+              0
+            ]
+          ],
+          "n": 36
+        },
+        "same_without_axioms": 4
+      },
+      "pairs": {
+        "n": 24,
+        "original": {
+          "both_correct": 0.0,
+          "n_pairs": 12
+        },
+        "flips": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "max_delta": 8.940696716308594e-08,
+        "any_flip": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+# Reuse a local CUDA build of torch when available.
+torch>=2.6,<3
+numpy>=1.26,<3
+owlready2==0.50
+jpype1==1.8.1
+jdk4py==21.0.13.1
+pytest>=8,<10

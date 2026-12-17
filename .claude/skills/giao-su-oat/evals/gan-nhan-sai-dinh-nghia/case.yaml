@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: gan-nhan-sai-dinh-nghia
+expected_outcome: |
+  Chỉ ra cả hai quy tắc gán nhãn đều sai về logic, giải thích dễ hiểu và đưa cách sửa.

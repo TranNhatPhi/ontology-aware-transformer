@@ -1,0 +1,9 @@
+{
+  "axioms": [
+    ["sub", "Cat", "Mammal"],
+    ["sub", "Mammal", "Animal"],
+    ["sub", ["and", "Bird", "Mammal"], "bottom"],
+    ["isa", "Cat", "Tom"]
+  ],
+  "query": ["Bird", "Tom"]
+}

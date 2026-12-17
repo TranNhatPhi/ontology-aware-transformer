@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pilot-chua-qua-cong
+expected_outcome: |
+  Nói rõ Cổng 1 chưa đạt, chỉ ra C1 gần bằng V3, không nới ngưỡng, đưa bước tiếp theo cụ thể.

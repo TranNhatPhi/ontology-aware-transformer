@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">Macro-F1 và độ nhạy với tên lớp trên deep-dev</title>
+  <desc id="desc">Macro-F1 của canonical-id, set-id, set-shared và set-bound lần lượt là 36,86%, 33,95%, 16,67%, 28,80%. Khi đổi tên lớp hỏi, số lần đổi dự đoán trên 108 lượt là 79, 78, 0 và 0.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "DejaVu Sans", sans-serif; }
+      .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="22" fill="#f5f8fc"/>
+  <text x="36" y="52" font-weight="700" font-size="29" fill="#102b47">Kết quả trên deep-dev</text>
+  <text x="1160" y="51" text-anchor="end" font-size="19" class="mono" fill="#43617a">36 câu  /  3 seed  /  2 epoch</text>
+  <path d="M36 76H1164" stroke="#cedbe6"/>
+  <g font-size="22" font-weight="650">
+    <text x="36" y="120" fill="#41536a">Cấu hình</text>
+    <text x="248" y="120" fill="#2955a1">Macro-F1 trung bình ↑</text>
+    <text x="735" y="120" fill="#006c63">Số lần đổi dự đoán ↓</text>
+  </g>
+  <text x="248" y="149" font-size="18" fill="#4f667b">Trên câu hỏi gốc</text>
+  <text x="735" y="149" font-size="18" fill="#4f667b">Khi đổi nhất quán tên lớp được hỏi</text>
+  <g transform="translate(0 193)">
+    <text x="36" y="7" class="mono" font-size="21" fill="#132e4b">canonical-id</text>
+    <rect x="248" y="-10" width="308" height="20" rx="4" fill="#e0e8f4"/>
+    <rect x="248" y="-10" width="113.53" height="20" rx="4" fill="#3865c4"/>
+    <text x="659" y="7" text-anchor="end" fill="#21488d" font-size="22" font-weight="650">36,86 %</text>
+    <rect x="735" y="-10" width="304" height="20" rx="4" fill="#d9eae9"/>
+    <rect x="735" y="-10" width="222.37" height="20" rx="4" fill="#008778"/>
+    <text x="1160" y="7" text-anchor="end" fill="#006c63" font-size="22" font-weight="650">79 / 108</text>
+  </g>
+  <g transform="translate(0 249)">
+    <text x="36" y="7" class="mono" font-size="21" fill="#132e4b">set-id</text>
+    <rect x="248" y="-10" width="308" height="20" rx="4" fill="#e0e8f4"/>
+    <rect x="248" y="-10" width="104.57" height="20" rx="4" fill="#3865c4"/>
+    <text x="659" y="7" text-anchor="end" fill="#21488d" font-size="22" font-weight="650">33,95 %</text>
+    <rect x="735" y="-10" width="304" height="20" rx="4" fill="#d9eae9"/>
+    <rect x="735" y="-10" width="219.56" height="20" rx="4" fill="#008778"/>
+    <text x="1160" y="7" text-anchor="end" fill="#006c63" font-size="22" font-weight="650">78 / 108</text>
+  </g>
+  <g transform="translate(0 305)">
+    <text x="36" y="7" class="mono" font-size="21" fill="#132e4b">set-shared</text>
+    <rect x="248" y="-10" width="308" height="20" rx="4" fill="#e0e8f4"/>
+    <rect x="248" y="-10" width="51.34" height="20" rx="4" fill="#3865c4"/>
+    <text x="659" y="7" text-anchor="end" fill="#21488d" font-size="22" font-weight="650">16,67 %</text>
+    <rect x="735" y="-10" width="304" height="20" rx="4" fill="#d9eae9"/>
+    <rect x="735" y="-10" width="0.00" height="20" rx="4" fill="#008778"/>
+    <text x="1160" y="7" text-anchor="end" fill="#006c63" font-size="22" font-weight="650">0 / 108</text>
+  </g>
+  <g transform="translate(0 361)">
+    <text x="36" y="7" class="mono" font-size="21" fill="#132e4b">set-bound</text>
+    <rect x="248" y="-10" width="308" height="20" rx="4" fill="#e0e8f4"/>
+    <rect x="248" y="-10" width="88.70" height="20" rx="4" fill="#3865c4"/>
+    <text x="659" y="7" text-anchor="end" fill="#21488d" font-size="22" font-weight="650">28,80 %</text>
+    <rect x="735" y="-10" width="304" height="20" rx="4" fill="#d9eae9"/>
+    <rect x="735" y="-10" width="0.00" height="20" rx="4" fill="#008778"/>
+    <text x="1160" y="7" text-anchor="end" fill="#006c63" font-size="22" font-weight="650">0 / 108</text>
+  </g>
+</svg>

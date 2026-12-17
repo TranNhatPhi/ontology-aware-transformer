@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-labelledby="title desc">
+  <title id="title">PA-OAT · Ontology-Aware Transformer</title>
+  <desc id="desc">Tom thuộc lớp Cat, Cat là lớp con của Mammal, Mammal là lớp con của Animal. Bird và Mammal không giao nhau.</desc>
+  <defs>
+    <style>
+      text { font-family: "Segoe UI", "DejaVu Sans", sans-serif; }
+      .mono { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+    </style>
+    <linearGradient id="sky" x2="100%" y2="40%"><stop stop-color="#0d1830"/><stop offset="1" stop-color="#122e4b"/></linearGradient>
+    <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="13" cy="13" r="1" fill="#a0e2ff" opacity=".14"/></pattern>
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="4" markerHeight="4" refX="9" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#55e2cc"/></marker>
+  </defs>
+  <rect width="1200" height="320" rx="22" fill="url(#sky)"/>
+  <rect width="1200" height="320" rx="22" fill="url(#grid)"/>
+  <g transform="translate(58 0)">
+    <path d="M0 63h40" stroke="#53e4cb" stroke-width="4"/>
+    <text x="56" y="69" class="mono" font-size="18" letter-spacing="3" fill="#82ecdd">DESCRIPTION LOGIC</text>
+    <text x="-5" y="173" font-size="102" letter-spacing="-4" font-weight="750" fill="#f7faff">PA-OAT</text>
+    <text y="223" font-size="32" font-weight="500" fill="#c2d8f4">Ontology-Aware Transformer</text>
+    <text y="271" class="mono" font-size="18" fill="#87a5ce">ALC   /   PyTorch   /   HermiT</text>
+  </g>
+  <g fill="none" stroke-width="1.5" stroke="#68b2dc" opacity=".18">
+    <ellipse cx="859" cy="157" rx="324" ry="98" transform="rotate(-20 859 157)"/>
+    <ellipse cx="859" cy="157" rx="296" ry="134" transform="rotate(17 859 157)"/>
+    <path d="M551 0L650 62L737 22L926 121L1135 164L1200 81M526 263L630 240L859 309L1070 251L1200 289"/>
+  </g>
+  <g fill="#6799c8"><circle cx="650" cy="62" r="4"/><circle cx="737" cy="22" r="3"/><circle cx="1135" cy="164" r="5"/><circle cx="859" cy="309" r="3"/></g>
+  <g fill="none" stroke="#55e2cc" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M667 233L728 186"/>
+    <path d="M816 151L860 131"/>
+    <path d="M991 104L1038 84"/>
+  </g>
+  <path d="M961 146L1037 221" stroke="#ffab94" stroke-width="3" stroke-dasharray="6 6"/>
+  <circle cx="999" cy="184" r="20" fill="#392837" stroke="#ffab94" stroke-width="1.5"/>
+  <path d="M989 194L1009 174M989 174L1009 194" stroke="#ffab94" stroke-width="2.5"/>
+  <g stroke-width="2.5">
+    <circle cx="630" cy="259" r="41" fill="#62ead4" stroke="#a1ffec"/>
+    <g fill="#143650" stroke="#59ddcd">
+      <rect x="723" y="143" width="96" height="55" rx="27"/>
+      <rect x="865" y="89" width="131" height="56" rx="28"/>
+      <rect x="1043" y="42" width="116" height="56" rx="28"/>
+    </g>
+    <rect x="1026" y="222" width="102" height="56" rx="28" fill="#392837" stroke="#ffab94"/>
+  </g>
+  <g text-anchor="middle" font-size="23" font-weight="600" fill="#e9fffe">
+    <text x="630" y="267" fill="#0b2535">Tom</text>
+    <text x="771" y="178">Cat</text>
+    <text x="930" y="125">Mammal</text>
+    <text x="1101" y="78">Animal</text>
+    <text x="1077" y="258" fill="#ffd4c7">Bird</text>
+  </g>
+</svg>

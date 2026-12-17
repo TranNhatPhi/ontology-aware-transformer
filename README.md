@@ -1,111 +1,181 @@
-# PA-OAT
+![PA-OAT · Ontology-Aware Transformer. Tom là mèo, mèo thuộc lớp thú và lớp thú không giao với lớp chim.](assets/readme/cover.svg)
 
-## Giai đoạn 5.1 • Bất biến khi đổi tên ký hiệu
+<p align="center">
+  <a href="#bai-toan">Bài toán</a> ·
+  <a href="#chay-nhanh">Chạy nhanh</a> ·
+  <a href="#kien-truc">Kiến trúc</a> ·
+  <a href="#ket-qua">Kết quả</a> ·
+  <a href="#tai-lap">Tái lập</a> ·
+  <a href="#tai-lieu">Tài liệu</a>
+</p>
 
-[Khảo sát 5 bài báo, thiết kế, sáu phép thử và kết quả theo seed](experiments/ENTITY_RENAMING.md). Hai chế độ mới `shared` và `bound` dùng vị trí cục bộ trong tiên đề. Chế độ mặc định `id` tiếp tục đọc được các checkpoint cũ.
+**PA-OAT** nghiên cứu cách đưa cấu trúc tiên đề của logic mô tả ALC vào cơ chế attention của Transformer. Mục tiêu là kiểm tra xem mô hình có dựa vào đúng bằng chứng khi trả lời câu hỏi về một cá thể hay không.
 
-~~~powershell
-$python = ".\.venv\Scripts\python.exe"
-& $python -m paoat predict examples/tom.json runs/phase51/V3-tiny-42-set-class-bound/best.pt
-~~~
+> **Kết quả chính** · Mô hình `bound` giữ nguyên dự đoán trong cả **2.880 lượt đổi tên**. Tuy nhiên, khi thay đổi bằng chứng buộc kết luận phải đổi, mô hình trả lời đúng cả hai vế ở **0/300 lượt** trên deep-dev sau hai epoch.
 
-## Giai đoạn 5 • Mô hình có dùng bằng chứng không?
+<a id="bai-toan"></a>
+## Bài toán
 
-[Báo cáo và hướng dẫn đọc chỉ số](experiments/EVIDENCE_DEPENDENCY.md) so sánh câu trả lời trước và sau khi chỉnh sửa tiên đề. HermiT xác nhận nhãn của bản gốc và từng biến thể trong bộ nhớ. Không huấn luyện lại. Mặc định dùng ba checkpoint V3 tiny canonical-class tại runs/invariance với seed 42, 43, 44 và tệp smoke.jsonl hiện có.
+[Ví dụ Tom](examples/tom.json) có bốn tiên đề. Tom là mèo. Mọi con mèo đều là thú. Mọi loài thú đều là động vật. Không cá thể nào vừa là chim vừa là thú.
 
-~~~powershell
-$python = ".\.venv\Scripts\python.exe"
-$out = "runs/evidence-$(Get-Date -Format yyyyMMdd-HHmmss)"
-& $python -m experiments.evidence_dependency --out $out
-Get-Content "$out/summary.json" -Raw | ConvertFrom-Json | Select-Object -ExpandProperty splits
-~~~
+| Truy vấn | Nhãn HermiT | Giải thích |
+|---|---|---|
+| `Animal(Tom)` | `entailed` | Từ mèo suy ra thú, rồi suy ra động vật. |
+| `Bird(Tom)` | `contradicted` | Tom là thú nên không thể là chim. |
+| `Grey(Tom)` | `unknown` | Không đủ dữ kiện để khẳng định hay phủ định Tom có màu xám. |
 
-Để chấm trọng số khác, thêm đường dẫn tới một hoặc nhiều best.pt sau tên module. Mỗi lần chạy ghi summary.json và decisions.jsonl vào --out. Dùng thư mục mới để giữ số đo cũ.
+Theo giả định thế giới mở, thiếu dữ kiện không đồng nghĩa với phủ định. Nếu đổi tên `Cat` thành `C1` ở mọi vị trí, ba đáp án trên phải giữ nguyên. Nếu xóa dữ kiện Tom là mèo, cả hai câu hỏi đầu đều chuyển sang `unknown`. Hai thao tác này kiểm tra hai năng lực khác nhau của mô hình.
 
-## Cập nhật về thứ tự tiên đề
+<details>
+<summary><strong>Xem đầu vào JSON và cú pháp tiên đề</strong></summary>
 
-Xem [phân tích paper, số liệu và giới hạn](experiments/BAT_BIEN_TIEN_DE.md).
-Lệnh train mới mặc định dùng **canonical** để sắp thứ tự các tiên đề cấp cao nhất. Đối số bên trong từng tiên đề được giữ nguyên. Chọn **set** để dùng vị trí cục bộ, hoặc **sequence** để tái lập cách huấn luyện trước. Checkpoint mới lưu cấu hình. Với checkpoint cũ, predict giữ cách đọc trước đây trừ khi chỉ định --canonical.
-
-~~~powershell
-$python = ".\.venv\Scripts\python.exe"
-& $python -m paoat predict examples/tom.json runs/V3-tiny-42/best.pt --canonical
-$out = "runs/replay-$(Get-Date -Format yyyyMMdd-HHmmss)"
-& $python -m paoat train --out $out --versions V3 --order canonical --readout class
-$ckpt = "$out/V3-tiny-42-canonical-class/best.pt"
-& $python -m paoat predict examples/tom.json $ckpt
-& $python -m experiments.axiom_order $ckpt --out "$out/audit.json"
-~~~
-
-Mặc định readout là cls. Chọn class để phân loại từ token lớp được hỏi ở vị trí 2. Tên thư mục thêm hậu tố -canonical hoặc -set theo chế độ, sau đó thêm -class nếu đọc từ token lớp. Ví dụ cũ dùng đường dẫn không hậu tố cho checkpoint sequence với CLS.
-
-Bản khởi đầu của dự án trong [PLAN.md](PLAN.md). Dùng HermiT để kiểm tra câu hỏi về cá thể, sinh dữ liệu ALC tổng hợp, huấn luyện Transformer và so sánh V0, V1, V2, V3, C1. Kết quả chạy thử chỉ dùng để kiểm tra phần mềm.
-
-## Chạy ngay trên máy này
-
-Mở PowerShell ở `C:\OAT-ontology`. Môi trường `.venv` đã có Java 21 cục bộ và dùng PyTorch CUDA có sẵn của máy.
-
-```powershell
-$python = ".\.venv\Scripts\python.exe"
-& $python -m paoat check
-& $python -m paoat label examples/tom.json
-& $python -m pytest -q
+```json
+{
+  "axioms": [
+    ["sub", "Cat", "Mammal"],
+    ["sub", "Mammal", "Animal"],
+    ["sub", ["and", "Bird", "Mammal"], "bottom"],
+    ["isa", "Cat", "Tom"]
+  ],
+  "query": ["Bird", "Tom"]
+}
 ```
 
-Lệnh đầu phải báo `10/10 HermiT checks passed`. Lệnh thứ hai hỏi Tom có phải chim không. HermiT trả lời `contradicted` vì Tom là mèo, mèo là thú và chim loại trừ thú. Đổi `Bird` trong trường `query` thành `Animal` để nhận `entailed`, hoặc `Grey` để nhận `unknown`.
+Các biểu thức dùng cú pháp tiền tố. `sub` biểu thị bao hàm lớp, `isa` gán cá thể vào lớp và `edge` nối hai cá thể qua một quan hệ. Biểu thức lớp hỗ trợ `and`, `or`, `not`, `some`, `all` và `bottom`. Truy vấn có dạng `["lớp", "cá thể"]`.
 
-Để so sánh với **dự đoán của mô hình** đã lưu, chạy lệnh sau. Điểm softmax chỉ phản ánh dự đoán của checkpoint, không chứng minh kết luận.
+</details>
 
-```powershell
-& $python -m paoat predict examples/tom.json runs/V3-tiny-42/best.pt
-```
+<a id="chay-nhanh"></a>
+## Chạy nhanh
 
-## Tạo dữ liệu và huấn luyện lại
-
-Hai lệnh sau tạo lại dữ liệu mặc định và ghi lại kết quả tương ứng trong `runs/`. Chọn `--path`, `--data` và `--out` riêng khi cần giữ các lần chạy cũ.
+Các lệnh dưới đây dùng **PowerShell, Windows x64 và Python 3.11**. [requirements.txt](requirements.txt) cài PyTorch, Java 21 qua `jdk4py` và HermiT đi kèm Owlready2. Có thể chạy trên CPU.
 
 ```powershell
-& $python -m paoat generate --groups 48 --seed 42
-& $python -m paoat train --epochs 2 --batch-size 16 --seed 42
-```
-
-Mặc định dùng CUDA khi có GPU tương thích, có thể chọn `--device cpu`. Cấu hình `tiny` có 2 lớp, 4 head, chiều ẩn 64. Cấu hình `full` có 6 lớp, 4 head, chiều ẩn 256 và FFN 1024.
-
-```powershell
-& $python -m paoat train --versions V3 --preset full --epochs 1 --device cuda
-```
-
-Mỗi thư mục `runs/<phiên bản>-<cấu hình>-<seed>/` có ba tệp.
-
-- `best.pt` lưu checkpoint có macro-F1 cao nhất trên dev. Khi hòa điểm, giữ epoch sớm nhất.
-- `metrics.json` ghi số tham số, SHA-256 của dữ liệu, loss, F1 và ma trận nhầm lẫn. Hàng là nhãn thật, cột là nhãn dự đoán.
-- `predictions.jsonl` chứa từng dự đoán trên dev, deep-dev và pairs.
-
-## Thiết lập ở máy khác
-
-Dùng Python 3.11 trên Windows x64. Tạo môi trường riêng rồi cài các thư viện. Muốn tái sử dụng bản PyTorch CUDA đã cài ở Python gốc như trên máy hiện tại, thêm `--system-site-packages` vào lệnh tạo môi trường.
-
-```powershell
-python -m venv .venv
+git clone https://github.com/TranNhatPhi/ontology-aware-transformer.git
+Set-Location ontology-aware-transformer
+py -3.11 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r requirements.txt
-& $python -m paoat check
 ```
 
-## Dữ liệu và định nghĩa
+Kiểm tra bộ suy luận và gán nhãn ví dụ Tom. Hai lệnh này chạy được trước khi huấn luyện.
 
-Xem [ví dụ Tom](examples/tom.json). Mỗi tiên đề là một danh sách theo thứ tự tiền tố. `sub` biểu thị bao hàm, `isa` là dữ kiện lớp và `edge` là quan hệ giữa hai cá thể. Biểu thức lớp hỗ trợ `and`, `or`, `not`, `some`, `all` và `bottom` (lớp rỗng). Câu hỏi có dạng `["tên lớp", "cá thể"]`.
+```powershell
+& $python -m paoat check
+& $python -m paoat label examples/tom.json
+```
 
-- [reasoner.py](paoat/reasoner.py) khởi động một JVM trong mỗi tiến trình gán nhãn. JPype gọi OWL API và HermiT từ JAR kèm Owlready2. Ontology gốc phải nhất quán. Nếu thêm phủ định làm mất nhất quán, nhãn là Entailed. Nếu thêm khẳng định làm mất nhất quán, nhãn là Contradicted. Nếu cả hai vẫn nhất quán, nhãn là Unknown. Lỗi suy luận dừng quá trình.
-- [data.py](paoat/data.py) sinh ba câu hỏi trên mỗi ontology, mỗi nhãn một câu. Mỗi lớp đích có một nhánh khẳng định và một nhánh phủ định. Thay dữ kiện về cá thể đang hỏi bằng dữ kiện về cá thể khác sẽ vô hiệu hóa một nhánh. HermiT kiểm tra lại từng đáp án. Độ sâu và lời giải lấy từ cấu trúc đã sinh, chỉ áp dụng cho họ mẫu này. Unknown lưu độ sâu tham chiếu riêng.
-- [features.py](paoat/features.py) mã hóa chuỗi tiền tố cùng bốn ma trận cho từng cặp token. Đồ thị nối các tên cùng xuất hiện trong một tiên đề. Quan hệ có hướng phân biệt bao hàm, dữ kiện lớp và cạnh. Loại token phân biệt lớp, cá thể, quan hệ và ký hiệu. Axiom bias dùng vai trò của hai token và toán tử chung gần nhất. Cặp khác tiên đề nhận mã 0. Mô hình chỉ nhận tiên đề và câu hỏi.
-- [model.py](paoat/model.py) triển khai V0 cơ sở, V1 thêm đồ thị, V2 thêm quan hệ và loại token, V3 thêm axiom bias. C1 giữ số tham số của V3 và xáo toàn bộ mã axiom bias, kể cả mã 0, cố định theo ontology.
-- [train.py](paoat/train.py) dùng AdamW, learning rate 0,0005 và dropout 0,1. Mỗi cặp tối thiểu chỉ được tính đúng nếu trả lời đúng cả hai vế.
+Kết quả mong đợi lần lượt là `10/10 HermiT checks passed` và `contradicted`. Dùng `& $python -m pytest -q` để chạy [bộ kiểm thử](tests/).
 
-## Phạm vi lần chạy thử
+<a id="kien-truc"></a>
+## Kiến trúc
 
-Tệp `data/generated/smoke.jsonl` có 144 câu train và 36 câu dev ở độ sâu 3–4, 36 câu deep-dev ở độ sâu 5–7 và 12 cặp tối thiểu riêng. Mỗi ontology gốc chỉ thuộc một tập. Hai loại cặp kiểm tra phép giao với hợp và lượng từ tồn tại với phổ quát. Không dùng deep-dev để chọn checkpoint.
+![Sơ đồ V3 tiny với bound. Tiên đề và truy vấn đi qua bộ mã hóa, hai khối Transformer và bộ phân loại. HermiT tạo nhãn độc lập để đánh giá.](assets/readme/architecture.svg)
 
-Đây là dữ liệu theo khuôn. Cặp tối thiểu dùng ít tiên đề hơn tập huấn luyện. Chưa kiểm tra đầy đủ các lối tắt bằng mô hình chỉ đọc câu hỏi hoặc đếm token. Đầu vào mạng giới hạn 64 tên lớp, 16 cá thể, 16 quan hệ và 512 token. HermiT có thể nhận tên tự do qua JSON. Chưa có trình nhập tệp OWL tùy ý.
+[HermiT](paoat/reasoner.py) xác minh nhãn cho dữ liệu và các phép can thiệp. [Transformer](paoat/model.py) chỉ nhận tiên đề và truy vấn. Khi chạy `predict`, mạng trả về ba điểm softmax mà không gọi HermiT.
 
-Trước khi xét Cổng 1, cần mở rộng D1, kiểm tra rò rỉ, chạy pilot với 3 seed và tính khoảng tin cậy theo seed và ontology. Tập deep-test độc lập, dữ liệu DELTA_D, ontology thật, V4–V6 và phần xếp hạng tiên đề thuộc các giai đoạn sau.
+| Biến thể | Tín hiệu trong attention |
+|---|---|
+| **V0** | Transformer cơ sở |
+| **V1** | V0 và khoảng cách trên đồ thị đồng xuất hiện |
+| **V2** | V1 cùng quan hệ có hướng và loại token |
+| **V3** | V2 cùng vai trò đối số và toán tử chung gần nhất trong cây tiên đề |
+| **C1** | Đối chứng của V3 với các mã cấu trúc tiên đề được xáo trộn |
+
+Ở V3, chế độ `id` học một vector riêng cho mỗi tên. Chế độ `shared` dùng chung vector theo ba loại ký hiệu gồm lớp, cá thể và quan hệ. Chế độ `bound` còn truyền thông tin giữa những vị trí cùng ký hiệu, kể cả trong truy vấn. Cả hai chế độ mới dùng vị trí cục bộ trong từng tiên đề (`--order set`).
+
+<details>
+<summary><strong>Cấu hình huấn luyện và checkpoint cũ</strong></summary>
+
+| Tham số | Lựa chọn |
+|---|---|
+| `--preset` | `tiny` có 2 khối, chiều ẩn 64. `full` có 6 khối, chiều ẩn 256. Cả hai dùng 4 đầu attention. |
+| `--order` | `sequence` giữ thứ tự đầu vào, `canonical` sắp xếp các tiên đề cấp cao nhất, `set` đặt lại vị trí trong mỗi tiên đề. |
+| `--readout` | `cls` đọc token CLS theo mặc định. `class` đọc token lớp trong truy vấn. |
+| `--symbols` | `id` là mặc định. `shared` và `bound` yêu cầu `set` và không hỗ trợ C1. |
+| `--device` | Tự chọn CUDA nếu có, hoặc chỉ định `cpu` hay `cuda`. |
+
+[Quy trình huấn luyện](paoat/train.py) dùng AdamW với tốc độ học 0,0005 và dropout 0,1. Checkpoint cũ thiếu thông tin về ký hiệu được đọc ở chế độ `id`. Dùng `predict --canonical` để sắp xếp tiên đề khi đánh giá checkpoint `sequence`.
+
+</details>
+
+<a id="ket-qua"></a>
+## Kết quả thực nghiệm
+
+Thí nghiệm dùng **240 câu hỏi tổng hợp** và ba seed **42, 43, 44**. Mỗi ontology gốc chỉ thuộc một tập. Mô hình học trên 144 câu, chọn checkpoint theo macro-F1 trên 36 câu dev, rồi đánh giá trên 36 câu deep-dev và 12 cặp tối thiểu.
+
+![Macro-F1 trên deep-dev lần lượt là 36,86%, 33,95%, 16,67% và 28,80% cho canonical-id, set-id, set-shared và set-bound. Khi đổi tên lớp, số lần đổi dự đoán tương ứng là 79, 78, 0 và 0 trên 108 lượt.](assets/readme/results.svg)
+
+Biểu đồ dùng V3 tiny, đọc từ lớp truy vấn. Cột bên phải chỉ tính thao tác đổi tên lớp được hỏi trên deep-dev. Con số 2.880 ở đầu trang bao gồm cả bốn kiểu đổi tên trên tất cả các tập và ba seed.
+
+- **Độ ổn định** tăng ở cả `shared` và `bound`. Mỗi seed của `shared` chỉ dự đoán một nhãn trên deep-dev, cho thấy vì sao cần đo cả độ chính xác lẫn độ ổn định.
+- **Macro-F1** của `bound` đạt 28,80%, cao hơn `shared` 12,13 điểm phần trăm và thấp hơn `canonical-id` 8,06 điểm.
+- **Khả năng dùng bằng chứng** vẫn là câu hỏi mở. Cả bốn cấu hình đều đạt 0/300 lượt đúng cả hai vế khi nhãn logic thay đổi sau hai epoch.
+
+Đây là kết quả chẩn đoán trên dữ liệu sinh theo khuôn. Nhiều lượt cùng xuất phát từ một ontology. Dự án chưa có tập kiểm tra độc lập trên ontology thực. Xem [báo cáo theo seed](experiments/ENTITY_RENAMING.md) và [sáu phép kiểm tra bằng chứng](experiments/EVIDENCE_DEPENDENCY.md).
+
+<a id="tai-lap"></a>
+## Tái lập thí nghiệm
+
+Dữ liệu sinh và trọng số không đi kèm bản clone. Các lệnh sau chạy trong cùng phiên PowerShell với phần [Chạy nhanh](#chay-nhanh) và ghi vào thư mục mới để giữ nguyên kết quả trước đó.
+
+### 1. Sinh dữ liệu và huấn luyện một mô hình
+
+```powershell
+$out = "runs/demo-$(Get-Date -Format yyyyMMdd-HHmmss)"
+$data = "$out/smoke.jsonl"
+& $python -m paoat generate --path $data --groups 48 --seed 42
+& $python -m paoat train --data $data --out $out --versions V3 --preset tiny --order set --symbols bound --readout class --epochs 2 --batch-size 16 --seed 42
+```
+
+### 2. Dự đoán và kiểm tra bằng chứng
+
+```powershell
+$ckpt = "$out/V3-tiny-42-set-class-bound/best.pt"
+& $python -m paoat predict examples/tom.json $ckpt
+& $python -m experiments.axiom_order $ckpt --data $data --out "$out/order.json"
+& $python -m experiments.evidence_dependency $ckpt --data $data --out "$out/evidence"
+```
+
+| Tệp đầu ra | Nội dung |
+|---|---|
+| `best.pt` | Trọng số có macro-F1 dev cao nhất, ưu tiên epoch sớm hơn khi hòa |
+| `metrics.json` và `predictions.jsonl` | Loss, F1, ma trận nhầm lẫn và dự đoán từng câu |
+| `order.json` | Thay đổi dự đoán khi đảo và xáo trộn thứ tự tiên đề |
+| `evidence/summary.json` và `evidence/decisions.jsonl` | Thống kê và quyết định trước, sau từng can thiệp |
+
+<details>
+<summary><strong>3. Tái lập toàn bộ biểu đồ với bốn cấu hình và ba seed</strong></summary>
+
+Dùng lại `$data` ở bước 1. Đoạn lệnh này huấn luyện 12 checkpoint trong thư mục riêng. HermiT kiểm tra các can thiệp trước khi tổng hợp kết quả.
+
+```powershell
+$study = "$out/study"
+foreach ($spec in "canonical-id", "set-id", "set-shared", "set-bound") {
+    $order, $mode = $spec -split "-"
+    foreach ($seed in 42,43,44) {
+        & $python -m paoat train --data $data --out $study --versions V3 --preset tiny --order $order --symbols $mode --readout class --epochs 2 --batch-size 16 --seed $seed
+        if ($LASTEXITCODE -ne 0) { throw "Training failed" }
+    }
+}
+$models = Get-ChildItem $study -Directory | ForEach-Object { "$study/$($_.Name)/best.pt" }
+& $python -m experiments.evidence_dependency @models --data $data --out "$study/evidence"
+& $python -m experiments.compare_symbols "$study/evidence" --out "$study/comparison.json"
+```
+
+[Chương trình so sánh](experiments/compare_symbols.py) kiểm tra dấu vân tay SHA-256 của dữ liệu, checkpoint và danh sách can thiệp giữa các cấu hình. Các chỉ số trong biểu đồ lấy từ `means.deep` và `deep_strata.rename_class.prediction_changes` của mỗi cấu hình trong `comparison.json`.
+
+</details>
+
+<a id="tai-lieu"></a>
+## Tài liệu nghiên cứu
+
+| Tài liệu | Nội dung |
+|---|---|
+| [PA-OAT từ A đến Z · PDF](PA-OAT-TU-A-DEN-Z.pdf) | Cơ sở lý thuyết và quy trình từ dữ liệu đến đánh giá |
+| [Bất biến với thứ tự tiên đề](experiments/BAT_BIEN_TIEN_DE.md) | Ảnh hưởng của vị trí và thứ tự đầu vào |
+| [Phụ thuộc vào bằng chứng](experiments/EVIDENCE_DEPENDENCY.md) | Cách chọn can thiệp thiết yếu và đối chứng |
+| [Bất biến khi đổi tên](experiments/ENTITY_RENAMING.md) | Khảo sát bài báo, thiết kế embedding và phân tích kết quả |
+| [Kế hoạch nghiên cứu ban đầu](PLAN.md) | Giả thuyết và tiêu chí đánh giá đề xuất |
+
+**Phạm vi hỗ trợ** · Bộ mã hóa hiện nhận tối đa 64 tên lớp, 16 cá thể, 16 quan hệ và 512 token. Đầu vào dùng JSON theo cú pháp của dự án. Chưa hỗ trợ nhập tệp OWL tùy ý.

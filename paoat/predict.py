@@ -64,7 +64,8 @@ def load_classifier(checkpoint, canonical=False):
     if canonical and order == "sequence":
         order = "canonical"
     model = OAT(version, order=order, readout=saved.get("readout", "cls"),
-                symbols=saved.get("symbols", "id"), **PRESETS[saved["preset"]])
+                symbols=saved.get("symbols", "id"), binding=saved.get("binding", "pre"),
+                **PRESETS[saved["preset"]])
     model.load_state_dict(saved["state"])
     model.eval()
     return model, version

@@ -7,6 +7,7 @@ from .features import ORDERS, ROOT_IDS, SIZES, TOKENS, VOCAB
 
 CHANNELS = {"V0": 0, "V1": 1, "V2": 3, "V3": 4, "C1": 4}
 READOUTS = ("cls", "class", "individual", "dual", "interaction", "cross")
+BINDINGS = ("pre", "post")
 PRESETS = {"tiny": dict(width=64, heads=4, layers=2),
            "full": dict(width=256, heads=4, layers=6)}
 
@@ -81,7 +82,7 @@ class Block(nn.Module):
 
 class OAT(nn.Module):
     def __init__(self, version, width=64, heads=4, layers=2, dropout=0.1, max_len=512,
-                 order="sequence", readout="cls", symbols="id"):
+                 order="sequence", readout="cls", symbols="id", binding="pre"):
         super().__init__()
         if order not in ORDERS:
             raise ValueError(f"Unsupported order: {order}")
@@ -91,6 +92,11 @@ class OAT(nn.Module):
         if symbols != "id" and (order != "set" or version == "C1"):
             raise ValueError("Shared symbols require order=set and exclude name-hashed C1")
         self.symbols = symbols
+        if binding not in BINDINGS:
+            raise ValueError(f"Unsupported binding: {binding}")
+        if binding != "pre" and symbols != "bound":
+            raise ValueError("Non-default binding requires symbols=bound")
+        self.binding_mode = binding
         if readout not in READOUTS:
             raise ValueError(f"Unsupported readout: {readout}")
         self.readout_mode = readout
@@ -147,9 +153,12 @@ class OAT(nn.Module):
             values = F.embedding(pairs[:, i].long(), weight, padding_idx=0)
             bias = bias + self.scales[i] * values.permute(0, 3, 1, 2)
         for layer, block in enumerate(self.blocks):
-            if self.symbols == "bound":
+            if self.symbols == "bound" and self.binding_mode == "pre":
                 # Pass positional context first, then contextualized representations.
                 x = x + self.binding[layer] * torch.bmm(peers, F.layer_norm(x, (x.size(-1),)))
             x = block(x, bias)
+            if self.symbols == "bound" and self.binding_mode == "post":
+                # Contextualize tokens inside their axioms before sharing across mentions.
+                x = x + self.binding[layer] * torch.bmm(peers, F.layer_norm(x, (x.size(-1),)))
         layout = (position, same) if self.order == "set" else None
         return self.readout(query_pool(x, ids, self.readout_mode, layout))
